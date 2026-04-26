@@ -1,0 +1,8 @@
+# Defensive — there shouldn't be any of these in this repo, but just in case.
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+.vscode/
+.idea/

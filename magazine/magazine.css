@@ -1,0 +1,249 @@
+
+*,*::before,*::after { box-sizing: border-box; }
+html,body { margin:0; padding:0; }
+body {
+  font-family: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  background: #F4ECD8; color: #2B2B2B; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 32px 22px 80px; }
+a { color: #1F8E5C; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header — "Read" wordmark + small nav. */
+header.mag-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 4px 0 28px; gap: 16px; flex-wrap: wrap;
+}
+header.mag-head h1 {
+  margin: 0; font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em;
+  color: #2B2B2B;
+}
+header.mag-head .mag-nav {
+  display: flex; gap: 18px; align-items: baseline;
+  font-size: 0.85rem; color: #6B6B6B;
+}
+header.mag-head .mag-nav a { color: #6B6B6B; }
+header.mag-head .mag-nav a:hover { color: #1F8E5C; }
+
+/* Filter rows — search + topics + difficulty. */
+.mag-filter-bar {
+  display: flex; flex-direction: column; gap: 10px;
+  margin: 0 0 28px;
+  padding: 16px 18px;
+  background: #FAF4E3; border: 1px solid #E2D9C1; border-radius: 12px;
+}
+.mag-search-row {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.mag-search-row input[type="search"] {
+  flex: 1; min-width: 180px;
+  padding: 8px 14px; border-radius: 999px;
+  border: 1px solid #E2D9C1; background: #FFFFFF; color: #2B2B2B;
+  font: inherit; font-size: 0.92rem;
+}
+.mag-search-row input[type="search"]:focus { outline: none; border-color: #2AB97B; }
+.mag-pill-row {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
+}
+.mag-pill-row .pill-label {
+  color: #6B6B6B; font-size: 0.7rem; text-transform: uppercase;
+  letter-spacing: 0.08em; margin-right: 4px;
+}
+.mag-pill {
+  padding: 4px 12px; border-radius: 999px;
+  background: transparent; border: 1px solid #E2D9C1; color: #2B2B2B;
+  font-size: 0.82rem; cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.mag-pill:hover { border-color: #2AB97B; color: #1F8E5C; text-decoration: none; }
+.mag-pill.active {
+  background: #2AB97B; border-color: #2AB97B; color: #FFFFFF; font-weight: 500;
+}
+
+/* Hero card — featured / continue-reading. */
+.mag-hero {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px;
+  background: #FAF4E3; border: 1px solid #E2D9C1; border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 32px;
+  align-items: center;
+}
+.mag-hero .hero-thumb {
+  width: 100%; aspect-ratio: 16/10;
+  border-radius: 12px;
+  object-fit: cover; background: #E2D9C1;
+}
+.mag-hero .hero-content h2 {
+  margin: 0 0 8px; font-size: 1.6rem; font-weight: 600;
+  letter-spacing: -0.01em; line-height: 1.25; color: #2B2B2B;
+}
+.mag-hero .hero-byline {
+  font-size: 0.88rem; color: #6B6B6B; margin: 0 0 14px;
+}
+.mag-hero .hero-meta {
+  display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap;
+  font-size: 0.82rem; color: #6B6B6B;
+  margin-bottom: 18px;
+}
+.mag-hero .hero-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 22px; border-radius: 999px;
+  background: #2AB97B; color: #FFFFFF; font-weight: 600;
+  font-size: 0.92rem;
+}
+.mag-hero .hero-cta:hover { background: #1F8E5C; text-decoration: none; }
+.mag-hero.continue {
+  background: linear-gradient(135deg, #FAF4E3, #F0E4C5);
+}
+.mag-hero.continue .hero-eyebrow {
+  display: inline-block;
+  padding: 2px 10px; border-radius: 999px;
+  background: rgba(42,185,123,0.15); color: #1F8E5C;
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.mag-hero.continue .hero-progress {
+  height: 4px; border-radius: 2px;
+  background: rgba(42,185,123,0.18); overflow: hidden;
+  margin: 12px 0 16px;
+}
+.mag-hero.continue .hero-progress-fill {
+  height: 100%; background: #2AB97B;
+}
+@media (max-width: 640px) {
+  .mag-hero { grid-template-columns: 1fr; padding: 18px; }
+  .mag-hero .hero-thumb { aspect-ratio: 16/9; }
+}
+
+/* Card grid. */
+.mag-section-title {
+  font-size: 0.78rem; color: #6B6B6B;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.mag-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+}
+.mag-card {
+  position: relative;
+  background: #FAF4E3; border: 1px solid #E2D9C1; border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.mag-card:hover {
+  transform: translateY(-2px);
+  border-color: #2AB97B;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+.mag-card a.card-link { color: inherit; display: block; }
+.mag-card a.card-link:hover { text-decoration: none; }
+.mag-card .thumb {
+  width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block;
+  background: #E2D9C1;
+}
+.mag-card .body { padding: 14px 16px 16px; }
+.mag-card h3 {
+  margin: 0 0 6px; font-size: 1.05rem; font-weight: 600;
+  line-height: 1.32; color: #2B2B2B; letter-spacing: -0.005em;
+}
+.mag-card .byline {
+  font-size: 0.78rem; color: #6B6B6B; margin: 0 0 8px;
+}
+.mag-card .meta {
+  display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap;
+  font-size: 0.74rem; color: #6B6B6B;
+  margin-bottom: 8px;
+}
+.mag-card .cefr-badge {
+  background: rgba(42,185,123,0.14); color: #1F8E5C;
+  padding: 2px 9px; border-radius: 999px; font-weight: 600; font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+.mag-card .topics-row {
+  display: flex; flex-wrap: wrap; gap: 4px;
+}
+.mag-card .topic-chip {
+  background: #E2D9C1; color: #2B2B2B;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 0.7rem; font-weight: 500;
+}
+/* Reading-state corners. */
+.mag-card .read-mark,
+.mag-card .bookmark-mark {
+  position: absolute; top: 10px;
+  width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; font-size: 0.95rem;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid #E2D9C1;
+}
+.mag-card .read-mark { left: 10px; color: #1F8E5C; }
+.mag-card .bookmark-mark { right: 10px; cursor: pointer; color: #6B6B6B; }
+.mag-card .bookmark-mark.saved { color: #C94A4A; background: rgba(255,255,255,0.96); }
+.mag-card .bookmark-mark:hover { color: #C94A4A; }
+.mag-card .progress {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: rgba(42,185,123,0.18);
+  overflow: hidden;
+}
+.mag-card .progress-fill { height: 100%; background: #2AB97B; }
+
+/* Empty state. */
+.mag-empty {
+  padding: 60px 24px; text-align: center; color: #6B6B6B;
+  background: #FAF4E3; border: 1px solid #E2D9C1; border-radius: 14px;
+}
+.mag-empty p { margin: 8px 0; }
+.mag-empty .empty-title {
+  font-size: 1.1rem; color: #2B2B2B; font-weight: 600; margin-bottom: 4px;
+}
+
+/* Footer. */
+.mag-footer {
+  margin-top: 60px; padding-top: 24px;
+  border-top: 1px solid #E2D9C1;
+  display: flex; gap: 18px; justify-content: center;
+  font-size: 0.78rem; color: #6B6B6B;
+}
+
+/* "Hidden" filter result state. */
+.mag-card.hidden { display: none; }
+.mag-section.hidden { display: none; }
+
+/* Plan 10 — persistent role banner. Same shape as the admin shell;
+   the reader variant uses a green palette so the two are visually
+   unmistakable side-by-side. */
+.role-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  text-align: center;
+  padding: 5px 16px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(0,0,0,0.18);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.10);
+  user-select: none;
+}
+.role-banner.role-reader {
+  background: #2ea043;
+  color: #ffffff;
+}
+.role-banner.role-admin {
+  background: #f0c674;
+  color: #1c1f24;
+}
+.role-banner-tag {
+  font-size: 0.7rem;
+  opacity: 0.85;
+  font-weight: 500;
+  margin-left: 6px;
+  text-transform: none;
+  letter-spacing: 0;
+}
